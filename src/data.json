@@ -1,0 +1,44 @@
+[
+    {
+        "title": "Introduction to WebAssembly",
+        "speakers": ["Alice Johnson"],
+        "category": ["Web Development", "Performance"],
+        "duration": 60,
+        "description": "An overview of WebAssembly, its benefits, and how it's changing web development for high-performance applications."
+    },
+    {
+        "title": "Advanced JavaScript Patterns",
+        "speakers": ["Bob Williams", "Charlie Brown"],
+        "category": ["JavaScript", "Best Practices", "Software Architecture"],
+        "duration": 60,
+        "description": "Explore powerful and efficient JavaScript patterns to write cleaner, more maintainable, and scalable code."
+    },
+    {
+        "title": "Understanding Kubernetes Deployments",
+        "speakers": ["David Green"],
+        "category": ["DevOps", "Cloud Native", "Containers"],
+        "duration": 60,
+        "description": "A deep dive into Kubernetes deployments, covering strategies, rollbacks, and advanced configurations."
+    },
+    {
+        "title": "Machine Learning with TensorFlow.js",
+        "speakers": ["Eve Davis"],
+        "category": ["Machine Learning", "JavaScript", "AI"],
+        "duration": 60,
+        "description": "Learn how to build and deploy machine learning models directly in the browser using TensorFlow.js."
+    },
+    {
+        "title": "Securing Your Node.js Applications",
+        "speakers": ["Frank White", "Grace Black"],
+        "category": ["Security", "Node.js", "Backend Development"],
+        "duration": 60,
+        "description": "Best practices and common pitfalls to avoid when securing your Node.js applications against various threats."
+    },
+    {
+        "title": "Modern CSS Techniques",
+        "speakers": ["Heidi Blue"],
+        "category": ["Frontend Development", "CSS", "UI/UX"],
+        "duration": 60,
+        "description": "Discover the latest and most effective CSS techniques for creating responsive, accessible, and beautiful web interfaces."
+    }
+]

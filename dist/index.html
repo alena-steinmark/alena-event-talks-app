@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Talks Event Schedule</title>
+    <!-- Styles will be injected here by the build script -->
+    <style id="injected-styles">
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+}
+
+.search-container {
+    margin-top: 1rem;
+}
+
+#category-search {
+    padding: 0.5rem;
+    width: 80%;
+    max-width: 400px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#schedule-container {
+    padding: 1rem;
+    max-width: 900px;
+    margin: 1rem auto;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.talk-card, .break-card {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.talk-card.filtered {
+    display: none;
+}
+
+.time-slot {
+    font-weight: bold;
+    color: #555;
+    flex-basis: 100px;
+    flex-shrink: 0;
+    margin-right: 1rem;
+}
+
+.talk-details {
+    flex-grow: 1;
+}
+
+.talk-title {
+    color: #0056b3;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.talk-speakers {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 0.5rem;
+    }
+
+.talk-category {
+    font-size: 0.85rem;
+    background-color: #e2f0ff;
+    color: #0056b3;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    display: inline-block;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.talk-description {
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+.break-card {
+    background-color: #e0ffe0;
+    color: #28a745;
+    font-weight: bold;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.break-card .time-slot {
+    color: #28a745;
+}
+
+</style>
+</head>
+<body>
+    <header>
+        <h1>Technical Talks Event Schedule</h1>
+        <div class="search-container">
+            <input type="text" id="category-search" placeholder="Search by category...">
+        </div>
+    </header>
+
+    <main id="schedule-container">
+        <!-- Schedule will be injected here by JavaScript -->
+    </main>
+
+    <!-- JavaScript will be injected here by the build script -->
+    <script id="injected-script">
+document.addEventListener('DOMContentLoaded', () => {
+    const talksData = [
+        const talksData = [
+    {
+        "title": "Introduction to WebAssembly",
+        "speakers": ["Alice Johnson"],
+        "category": ["Web Development", "Performance"],
+        "duration": 60,
+        "description": "An overview of WebAssembly, its benefits, and how it's changing web development for high-performance applications."
+    },
+    {
+        "title": "Advanced JavaScript Patterns",
+        "speakers": ["Bob Williams", "Charlie Brown"],
+        "category": ["JavaScript", "Best Practices", "Software Architecture"],
+        "duration": 60,
+        "description": "Explore powerful and efficient JavaScript patterns to write cleaner, more maintainable, and scalable code."
+    },
+    {
+        "title": "Understanding Kubernetes Deployments",
+        "speakers": ["David Green"],
+        "category": ["DevOps", "Cloud Native", "Containers"],
+        "duration": 60,
+        "description": "A deep dive into Kubernetes deployments, covering strategies, rollbacks, and advanced configurations."
+    },
+    {
+        "title": "Machine Learning with TensorFlow.js",
+        "speakers": ["Eve Davis"],
+        "category": ["Machine Learning", "JavaScript", "AI"],
+        "duration": 60,
+        "description": "Learn how to build and deploy machine learning models directly in the browser using TensorFlow.js."
+    },
+    {
+        "title": "Securing Your Node.js Applications",
+        "speakers": ["Frank White", "Grace Black"],
+        "category": ["Security", "Node.js", "Backend Development"],
+        "duration": 60,
+        "description": "Best practices and common pitfalls to avoid when securing your Node.js applications against various threats."
+    },
+    {
+        "title": "Modern CSS Techniques",
+        "speakers": ["Heidi Blue"],
+        "category": ["Frontend Development", "CSS", "UI/UX"],
+        "duration": 60,
+        "description": "Discover the latest and most effective CSS techniques for creating responsive, accessible, and beautiful web interfaces."
+    }
+]
+;
+        ];
+
+        const scheduleContainer = document.getElementById('schedule-container');
+        const categorySearchInput = document.getElementById('category-search');
+
+        function formatTime(date) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function renderSchedule(filterCategory = '') {
+            scheduleContainer.innerHTML = ''; // Clear previous schedule
+
+            let currentTime = new Date();
+            currentTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
+
+            let talkIndex = 0;
+            const totalTalks = talksData.length;
+            const lunchBreakTalkIndex = Math.floor(totalTalks / 2); // Lunch after the third talk
+
+            for (let i = 0; i < totalTalks; i++) {
+                // Add a talk
+                const talk = talksData[talkIndex];
+                const talkEndTime = new Date(currentTime.getTime() + talk.duration * 60 * 1000);
+
+                const talkElement = document.createElement('div');
+                talkElement.classList.add('talk-card');
+
+                let isFiltered = false;
+                if (filterCategory && !talk.category.some(cat => cat.toLowerCase().includes(filterCategory.toLowerCase()))) {
+                    isFiltered = true;
+                    talkElement.classList.add('filtered');
+                }
+
+                talkElement.innerHTML = `
+                    <div class="time-slot">${formatTime(currentTime)} - ${formatTime(talkEndTime)}</div>
+                    <div class="talk-details">
+                        <h3 class="talk-title">${talk.title}</h3>
+                        <p class="talk-speakers">${talk.speakers.join(' and ')}</p>
+                        <p class="talk-categories">${talk.category.map(cat => `<span class="talk-category">${cat}</span>`).join('')}</p>
+                        <p class="talk-description">${talk.description}</p>
+                    </div>
+                `;
+                scheduleContainer.appendChild(talkElement);
+
+                currentTime = talkEndTime; // Update current time for next event
+
+                // Add 10-minute transition, except after the last talk
+                if (talkIndex < totalTalks - 1) {
+                    const transitionEndTime = new Date(currentTime.getTime() + 10 * 60 * 1000);
+                    const transitionElement = document.createElement('div');
+                    transitionElement.classList.add('break-card'); // Using break-card for consistent styling
+                    transitionElement.innerHTML = `
+                        <div class="time-slot">${formatTime(currentTime)} - ${formatTime(transitionEndTime)}</div>
+                        <div class="talk-details">Transition</div>
+                    `;
+                    if (isFiltered) { // If previous talk was filtered, hide transition too
+                        transitionElement.classList.add('filtered');
+                    }
+                    scheduleContainer.appendChild(transitionElement);
+                    currentTime = transitionEndTime;
+                }
+
+
+                // Add lunch break after the third talk
+                if (talkIndex === lunchBreakTalkIndex) {
+                    const lunchEndTime = new Date(currentTime.getTime() + 60 * 60 * 1000); // 1 hour lunch
+                    const lunchElement = document.createElement('div');
+                    lunchElement.classList.add('break-card');
+                    lunchElement.innerHTML = `
+                        <div class="time-slot">${formatTime(currentTime)} - ${formatTime(lunchEndTime)}</div>
+                        <div class="talk-details">LUNCH BREAK</div>
+                    `;
+                    scheduleContainer.appendChild(lunchElement);
+                    currentTime = lunchEndTime;
+                }
+                talkIndex++;
+            }
+        }
+
+        categorySearchInput.addEventListener('input', (event) => {
+            renderSchedule(event.target.value);
+        });
+
+        // Initial render
+        renderSchedule();
+    });
+
+    </script>
+    </body>
+    </html>
+    
